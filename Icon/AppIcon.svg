@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E9BFF"/>
+      <stop offset="1" stop-color="#0A5FD8"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCEBFF"/>
+    </linearGradient>
+    <!-- The sky again, in the coordinates of the cloud. -->
+    <linearGradient id="gap" gradientUnits="userSpaceOnUse" x1="0" y1="-56.6" x2="0" y2="108.2">
+      <stop offset="0" stop-color="#2E9BFF"/>
+      <stop offset="1" stop-color="#0A5FD8"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS expects an 824-point tile with a clear margin around it. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#sky)"/>
+  <g transform="translate(605 453)" stroke="#FFD60A" stroke-width="34" stroke-linecap="round">
+    <circle r="118" fill="#FFD60A" stroke="none"/>
+    <path d="M-117 -117L-152 -152M0 -165V-215M117 -117L152 -152M165 0H215M117 117L152 152"/>
+  </g>
+  <g transform="translate(185 383) scale(5)">
+    <!-- An outline in the color of the sky, to leave a gap between the cloud and the sun. -->
+    <path d="M25 80A20 20 0 0 1 23 40.5A27 27 0 0 1 74 36A22.5 22.5 0 0 1 76 80Z" fill="none" stroke="url(#gap)" stroke-width="9"/>
+    <path d="M25 80A20 20 0 0 1 23 40.5A27 27 0 0 1 74 36A22.5 22.5 0 0 1 76 80Z" fill="url(#cloud)"/>
+  </g>
+</svg>
