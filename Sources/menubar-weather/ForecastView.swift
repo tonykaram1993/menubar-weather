@@ -28,7 +28,8 @@ struct ForecastView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(place).font(.headline)
                 if let condition = current?.condition ?? today?.condition {
-                    Label(condition.name, systemImage: condition.symbol).foregroundStyle(.secondary)
+                    Label { Text(condition.name) } icon: { ConditionIcon(condition: condition) }
+                        .foregroundStyle(.secondary)
                 }
             }
             Spacer()
@@ -58,7 +59,7 @@ struct ForecastView: View {
             ForEach(upcoming, id: \.date) { day in
                 HStack(spacing: 0) {
                     Text(Self.weekday(day.date)).frame(width: 44, alignment: .leading)
-                    Image(systemName: day.condition.symbol).foregroundStyle(.secondary).frame(width: 26)
+                    ConditionIcon(condition: day.condition).foregroundStyle(.secondary).frame(width: 26)
                     Text(day.condition.name).foregroundStyle(.secondary).lineLimit(1).padding(.leading, 4)
                     Spacer(minLength: 0)
                     Text(degrees(day.high)).frame(width: 44, alignment: .trailing)
@@ -74,6 +75,19 @@ struct ForecastView: View {
 
     private static func weekday(_ date: Date) -> String {
         date.formatted(Date.FormatStyle(timeZone: .gmt).weekday(.abbreviated))
+    }
+}
+
+private struct ConditionIcon: View {
+    let condition: Condition
+
+    var body: some View {
+        let image = Image(systemName: condition.symbol)
+        if let colors = condition.colors {
+            image.symbolRenderingMode(.palette).foregroundStyle(colors.primary, colors.secondary)
+        } else {
+            image
+        }
     }
 }
 

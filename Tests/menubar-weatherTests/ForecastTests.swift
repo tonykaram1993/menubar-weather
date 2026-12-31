@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import Testing
 @testable import menubar_weather
 
@@ -41,6 +42,32 @@ struct ForecastTests {
     @Test func hasNoTodayWhenOld() throws {
         let forecast = try Forecast(json: Self.json)
         #expect(forecast.today(at: try Date("2026-01-05T00:00:00Z", strategy: .iso8601)) == nil)
+    }
+
+    @Test(arguments: [
+        (0, Color.yellow, Color.yellow),
+        (2, .gray, .yellow),
+        (3, .gray, .gray),
+        (61, .gray, .blue),
+        (71, .gray, .cyan),
+        (95, .gray, .yellow),
+    ])
+    func colorsSymbols(code: Int, primary: Color, secondary: Color) throws {
+        let colors = try #require(Condition(code: code).colors)
+        #expect(colors == (primary, secondary))
+    }
+
+    /// The codes are all those Open-Meteo sends.
+    @Test(arguments: [
+        0, 1, 2, 3, 45, 48, 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99,
+    ])
+    func colorsEveryKnownCode(code: Int) {
+        #expect(Condition(code: code).colors != nil)
+        #expect(Condition(code: code, isDay: false).colors != nil)
+    }
+
+    @Test func leavesTheThermometerUncolored() {
+        #expect(Condition(code: -1).colors == nil)
     }
 
     @Test func roundsDegrees() {
