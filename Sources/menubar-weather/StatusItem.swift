@@ -30,9 +30,16 @@ final class StatusItem: NSObject, NSMenuDelegate {
 
     static func draw(_ current: Forecast.Current?, in button: NSStatusBarButton) {
         let symbol = current?.condition.symbol ?? "thermometer.medium"
+        let colors = current?.condition.colors
+        var configuration = NSImage.SymbolConfiguration(pointSize: 13, weight: .regular)
+        if let colors {
+            configuration = configuration.applying(
+                .init(paletteColors: [NSColor(colors.primary), NSColor(colors.secondary)]))
+        }
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)?
-            .withSymbolConfiguration(.init(pointSize: 13, weight: .regular))
-        image?.isTemplate = true
+            .withSymbolConfiguration(configuration)
+        // The menu bar draws a template in black or white.
+        image?.isTemplate = colors == nil
         button.image = image
         button.attributedTitle = NSAttributedString(
             string: " " + (current.map { degrees($0.temperature) } ?? "–"),

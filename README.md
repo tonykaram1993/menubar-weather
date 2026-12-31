@@ -38,7 +38,7 @@ the coordinates of the city. The city you choose is saved only on your Mac.
 ## How it works
 
 - `OpenMeteo` asks for the forecast and searches for cities.
-- `Forecast` reads the answer. `Condition` turns its weather codes into names and symbols.
+- `Forecast` reads the answer. `Condition` turns its weather codes into names, symbols and colors.
 - `WeatherMonitor` asks every 15 minutes, when the Mac wakes, and when the menu opens if the last answer
   is more than 5 minutes old.
 - `StatusItem` draws the menu bar item and its menu, with `ForecastView` at the top. `CityPrompt` asks for
