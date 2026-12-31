@@ -44,7 +44,7 @@ the coordinates of the city. The city you choose is saved only on your Mac.
 - `StatusItem` draws the menu bar item and its menu, with `ForecastView` at the top. `CityPrompt` asks for
   a city.
 
-`make test` runs the tests.
+`make test` runs the tests. `make icon` remakes the app icon from `Icon/AppIcon.svg`.
 
 ## License
 
