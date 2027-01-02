@@ -15,7 +15,7 @@ The weather comes from [Open-Meteo](https://open-meteo.com/), a free and
 Needs macOS 14 or later and the Swift command line tools.
 
 ```sh
-make install    # builds, copies to ~/Applications and starts it
+make install    # builds, copies to /Applications and starts it
 ```
 
 To have it run when you log in, turn on **Start at Login** in its menu.
