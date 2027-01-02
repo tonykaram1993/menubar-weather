@@ -1,5 +1,5 @@
 APP = Menu Bar Weather.app
-APPDIR ?= $(HOME)/Applications
+APPDIR ?= /Applications
 BIN = menubar-weather
 
 .PHONY: build icon test install uninstall clean
